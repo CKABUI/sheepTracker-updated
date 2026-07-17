@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kondoo Tracker | Sheep Farmer Community Platform</title>
+  styles.css
+</head>
+<body>
+
+<header class="app-header">
+  <div>
+    <h1>🐑 Kondoo Tracker</h1>
+    <p>Digital herd management, farmer learning and sheep marketplace platform</p>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-view="dashboard">Dashboard</button>
+  <button class="tab-btn" data-view="add-animal">Add Sheep</button>
+  <button class="tab-btn" data-view="feeding">Feeding</button>
+  <button class="tab-btn" data-view="health">Health</button>
+  <button class="tab-btn" data-view="market">Market</button>
+  <button class="tab-btn" data-view="community">Community</button>
+  <button class="tab-btn" data-view="education">Education</button>
+  <button class="tab-btn" data-view="practices">Best Practices</button>
+  <button class="tab-btn" data-view="marketplace">Marketplace</button>
+</nav>
+
+<main class="container">
+
+  <!-- DASHBOARD -->
+  <section id="view-dashboard" class="view active">
+    <div class="section-title">
+      <h2>📊 Herd and Community Dashboard</h2>
+      <p>Overview of your sheep records and farmer engagement.</p>
+    </div>
+
+    <div id="statRow" class="stat-row"></div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>Sheep Records</h3>
+        <input type="text" id="herdSearch" placeholder="Search by tag or name..." />
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tag / Name</th>
+              <th>Breed</th>
+              <th>Sex</th>
+              <th>Age</th>
+              <th>Weight</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="herdTableBody"></tbody>
+        </table>
+      </div>
+
+      <p id="herdEmptyNote" class="empty-note" hidden>No sheep records found.</p>
+    </div>
+  </section>
+
+  <!-- ADD / EDIT ANIMAL -->
+  <section id="view-add-animal" class="view">
+    <div class="section-title">
+      <h2 id="animalFormTitle">Add a new sheep</h2>
+      <p>Register or update sheep profile details.</p>
+    </div>
+
+    <form id="animalForm" class="card form-grid">
+      <input type="hidden" id="animalId" />
+
+      <label>
+        Sheep Tag
+        <input type="text" id="fTag" placeholder="e.g. KJD-014" required />
+      </label>
+
+      <label>
+        Sheep Name
+        <input type="text" id="fName" placeholder="e.g. Simba" />
+      </label>
+
+      <label>
+        Breed
+        <select id="fBreed" required>
+          <option>Dorper</option>
+          <option>Red Maasai</option>
+          <option>Blackhead Persian</option>
+          <option>Cross Breed</option>
+          <option>Other</option>
+        </select>
+      </label>
+
+      <label>
+        Sex
+        <select id="fSex" required>
+          <option>Ram</option>
+          <option>Ewe</option>
+        </select>
+      </label>
+
+      <label>
+        Date of Birth
+        <input type="date" id="fDob" required />
+      </label>
+
+      <label>
+        Current Weight KG
+        <input type="number" id="fWeight" min="1" step="0.1" required />
+      </label>
+
+      <label>
+        Target Market Weight KG
+        <input type="number" id="fTargetWeight" min="1" step="0.1" value="40" required />
+      </label>
+
+      <div class="form-actions">
+        <button type="submit" id="animalSubmitBtn">Save animal</button>
+        <button type="button" id="animalCancelBtn" class="secondary" hidden>Cancel edit</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- PROFILE -->
+  <section id="view-profile" class="view">
+    <div class="section-title">
+      <h2 id="profileName">Animal Profile</h2>
+      <p id="profileSummary"></p>
+    </div>
+
+    <div class="card">
+      <h3>Weight Progress</h3>
+      <div id="weightGauge"></div>
+
+      <form id="weightForm" class="inline-form">
+        <input type="date" id="wDate" required />
+        <input type="number" id="wValue" placeholder="Weight KG" min="1" step="0.1" required />
+        <button type="submit">Add Weight</button>
+      </form>
+
+      <div class="table-wrap">
+        <table id="weightTable">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Weight</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="two-grid">
+      <div class="card">
+        <h3>Feeding History</h3>
+        <table id="profileFeedTable">
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Health History</h3>
+        <table id="profileHealthTable">
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEEDING -->
+  <section id="view-feeding" class="view">
+    <div class="section-title">
+      <h2>🌾 Feeding Log</h2>
+      <p>Record feed type and quantity per animal.</p>
+    </div>
+
+    <form id="feedForm" class="card form-grid">
+      <label>
+        Animal
+        <select id="feedAnimal" required></select>
+      </label>
+
+      <label>
+        Date
+        <input type="date" id="feedDate" required />
+      </label>
+
+      <label>
+        Feed Type
+        <input type="text" id="feedType" placeholder="e.g. Napier grass" required />
+      </label>
+
+      <label>
+        Quantity KG
+        <input type="number" id="feedQty" min="0" step="0.1" />
+      </label>
+
+      <button type="submit">Add feeding record</button>
+    </form>
+
+    <div class="card">
+      <h3>All Feeding Records</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Animal</th>
+              <th>Feed Type</th>
+              <th>Quantity KG</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="feedTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- HEALTH -->
+  <section id="view-health" class="view">
+    <div class="section-title">
+      <h2>🩺 Health Log</h2>
+      <p>Track illness, treatment and health status.</p>
+    </div>
+
+    <form id="healthForm" class="card form-grid">
+      <label>
+        Animal
+        <select id="healthAnimal" required></select>
+      </label>
+
+      <label>
+        Date
+        <input type="date" id="healthDate" required />
+      </label>
+
+      <label>
+        Health Status
+        <select id="healthStatus">
+          <option value="">No change</option>
+          <option>Healthy</option>
+          <option>Sick</option>
+        </select>
+      </label>
+
+      <label>
+        Treatment
+        <input type="text" id="healthTreatment" placeholder="e.g. Deworming" />
+      </label>
+
+      <label class="full">
+        Health Note
+        <textarea id="healthNote" placeholder="Describe symptoms, vet visit or treatment notes" required></textarea>
+      </label>
+
+      <button type="submit">Add health record</button>
+    </form>
+
+    <div class="card">
+      <h3>All Health Records</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Animal</th>
+              <th>Note</th>
+              <th>Treatment</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="healthTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARKET -->
+  <section id="view-market" class="view">
+    <div class="section-title">
+      <h2>💰 Market and Sales</h2>
+      <p>View market-ready animals and record completed sales.</p>
+    </div>
+
+    <div class="card">
+      <h3>Ready for Sale</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Animal</th>
+              <th>Breed</th>
+              <th>Current Weight</th>
+              <th>Target Weight</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="marketTableBody"></tbody>
+        </table>
+      </div>
+      <p id="marketEmptyNote" class="empty-note" hidden>No animals are ready for sale.</p>
+    </div>
+
+    <div class="card">
+      <h3>Sold Animals</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Animal</th>
+            <th>Sale Date</th>
+            <th>Price KES</th>
+          </tr>
+        </thead>
+        <tbody id="soldTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- COMMUNITY -->
+  <section id="view-community" class="view">
+    <div class="section-title">
+      <h2>💬 Farmer Community</h2>
+      <p>Simulate farmers connecting, asking questions, liking and commenting.</p>
+    </div>
+
+    <div class="card">
+      <h3>Farmer Login Simulation</h3>
+      <div class="form-grid">
+        <input type="text" id="farmerName" placeholder="Farmer name" />
+        <input type="text" id="farmerCounty" placeholder="County e.g. Kajiado" />
+        <select id="farmerFocus">
+          <option>Commercial meat production</option>
+          <option>Stud breeding</option>
+          <option>Mixed farming</option>
+          <option>New farmer / learning</option>
+        </select>
+        <button type="button" id="loginFarmerBtn">Login as farmer</button>
+      </div>
+      <p id="currentFarmerBox" class="current-user"></p>
+    </div>
+
+    <form id="postForm" class="card form-grid">
+      <label>
+        Topic
+        <select id="postTopic">
+          <option>Health</option>
+          <option>Feeding</option>
+          <option>Breeding</option>
+          <option>Pasture</option>
+          <option>Market</option>
+          <option>Dorper Genetics</option>
+          <option>General</option>
+        </select>
+      </label>
+
+      <label class="full">
+        Question or Experience
+        <textarea id="postMessage" placeholder="Ask a question or share farming experience" required></textarea>
+      </label>
+
+      <button type="submit">Publish post</button>
+    </form>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>Community Discussions</h3>
+        <select id="topicFilter">
+          <option>All</option>
+          <option>Health</option>
+          <option>Feeding</option>
+          <option>Breeding</option>
+          <option>Pasture</option>
+          <option>Market</option>
+          <option>Dorper Genetics</option>
+          <option>General</option>
+        </select>
+      </div>
+      <div id="forumPosts"></div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="view-education" class="view">
+    <div class="section-title">
+      <h2>📚 Education Materials</h2>
+      <p>Farmers can share useful links, training notes and learning materials.</p>
+    </div>
+
+    <form id="materialForm" class="card form-grid">
+      <input type="text" id="materialTitle" placeholder="Material title" required />
+
+      <select id="materialCategory">
+        <option>Health</option>
+        <option>Feeding</option>
+        <option>Breeding</option>
+        <option>Pasture Management</option>
+        <option>Market Preparation</option>
+        <option>Importing Genetics</option>
+      </select>
+
+      <input type="url" id="materialLink" placeholder="Optional link" />
+
+      <label class="full">
+        Summary
+        <textarea id="materialSummary" placeholder="Brief summary of the material" required></textarea>
+      </label>
+
+      <button type="submit">Add material</button>
+    </form>
+
+    <div id="educationList"></div>
+  </section>
+
+  <!-- PRACTICES -->
+  <section id="view-practices" class="view">
+    <div class="section-title">
+      <h2>✅ Best Practice Exchange</h2>
+      <p>Share practical methods that have worked on the farm.</p>
+    </div>
+
+    <form id="practiceForm" class="card form-grid">
+      <input type="text" id="practiceTitle" placeholder="Best practice title" required />
+
+      <select id="practiceArea">
+        <option>Pasture Rotation</option>
+        <option>Disease Prevention</option>
+        <option>Feeding</option>
+        <option>Market Readiness</option>
+        <option>Breeding</option>
+        <option>Importing Genetics</option>
+      </select>
+
+      <label class="full">
+        Details
+        <textarea id="practiceDetails" placeholder="Describe the best practice" required></textarea>
+      </label>
+
+      <button type="submit">Submit best practice</button>
+    </form>
+
+    <div id="practiceList"></div>
+  </section>
+
+  <!-- MARKETPLACE -->
+  <section id="view-marketplace" class="view">
+    <div class="section-title">
+      <h2>🛒 Farmer Marketplace</h2>
+      <p>Farmers can list sheep or farm items for sale.</p>
+    </div>
+
+    <form id="marketItemForm" class="card form-grid">
+      <input type="text" id="itemName" placeholder="Item e.g. Dorper Ram" required />
+      <input type="number" id="itemWeight" placeholder="Weight KG" />
+      <input type="number" id="itemPrice" placeholder="Price KES" required />
+      <input type="text" id="itemLocation" placeholder="Location / County" />
+
+      <label class="full">
+        Description
+        <textarea id="itemDescription" placeholder="Short description"></textarea>
+      </label>
+
+      <button type="submit">Add marketplace item</button>
+    </form>
+
+    <div id="marketList"></div>
+  </section>
+
+</main>
+
+<div id="sellModal" class="modal" hidden>
+  <form id="sellForm" class="modal-box">
+    <h3>Mark animal as sold</h3>
+
+    <label>
+      Sale Date
+      <input type="date" id="sellDate" required />
+    </label>
+
+    <label>
+      Price KES
+      <input type="number" id="sellPrice" required />
+    </label>
+
+    <div class="form-actions">
+      <button type="submit">Save sale</button>
+      <button type="button" id="sellCancelBtn" class="secondary">Cancel</button>
+    </div>
+  </form>
+</div>
+
+<footer>
+  <p>Kondoo Tracker © 2026 | HTML, CSS and JavaScript dynamic prototype</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
